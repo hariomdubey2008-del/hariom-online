@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="ShopEase – Smart Shopping Cart: Discover. Add. Shop Smarter. An interactive JavaScript object-based e-commerce application."
+    />
+    <title>ShopEase – Smart Shopping Cart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div id="app-shell">
+      <!-- Navigation Bar -->
+      <header class="site-header">
+        <div class="container nav-container">
+          <a href="#home" class="brand" aria-label="ShopEase Home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                <path d="M3 6h18" />
+                <path d="M16 10a4 4 0 0 1-8 0" />
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">ShopEase</span>
+              <span class="brand-tagline">Smart Shopping Cart</span>
+            </span>
+          </a>
+
+          <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+            <ul class="nav-links">
+              <li><a href="#home" class="nav-link">Home</a></li>
+              <li><a href="#products" class="nav-link">Products</a></li>
+              <li><a href="#cart" class="nav-link">Shopping Cart</a></li>
+              <li><a href="#about" class="nav-link">About</a></li>
+            </ul>
+          </nav>
+
+          <div class="nav-actions">
+            <a
+              href="#cart"
+              id="nav-cart-link"
+              class="nav-cart-btn"
+              aria-label="View shopping cart, 0 items"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="8" cy="21" r="1" />
+                <circle cx="19" cy="21" r="1" />
+                <path
+                  d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"
+                />
+              </svg>
+              <span class="nav-cart-label">Cart</span>
+              <span id="cart-badge" class="cart-badge">0</span>
+            </a>
+
+            <button
+              type="button"
+              id="mobile-menu-btn"
+              class="mobile-menu-btn"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+              aria-controls="primary-nav"
+            >
+              <svg
+                class="icon-menu"
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <line x1="4" y1="6" x2="20" y2="6" />
+                <line x1="4" y1="12" x2="20" y2="12" />
+                <line x1="4" y1="18" x2="20" y2="18" />
+              </svg>
+              <svg
+                class="icon-close"
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content">
+        <!-- Hero Section -->
+        <section id="home" class="hero-section">
+          <div class="container hero-grid">
+            <div class="hero-content">
+              <div class="hero-pill">
+                <span class="hero-pill-dot" aria-hidden="true"></span>
+                <span>Discover. Add. Shop Smarter.</span>
+              </div>
+              <h1 class="hero-title">Find Your Everyday Essentials</h1>
+              <p class="hero-subtitle">
+                Explore our collection of carefully selected products and enjoy
+                a simple, seamless shopping experience.
+              </p>
+              <div class="hero-actions">
+                <a
+                  href="#products"
+                  id="explore-products-btn"
+                  class="btn btn-primary btn-lg"
+                >
+                  <span>Explore Products</span>
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </a>
+                <a href="#cart" class="btn btn-secondary btn-lg">View Cart</a>
+              </div>
+
+              <div class="hero-highlights">
+                <div class="hero-highlight-item">
+                  <span class="highlight-value">6</span>
+                  <span class="highlight-label">Curated Products</span>
+                </div>
+                <div class="hero-highlight-divider" aria-hidden="true"></div>
+                <div class="hero-highlight-item">
+                  <span class="highlight-value">INR</span>
+                  <span class="highlight-label">Live Price Calculation</span>
+                </div>
+                <div class="hero-highlight-divider" aria-hidden="true"></div>
+                <div class="hero-highlight-item">
+                  <span class="highlight-value">100%</span>
+                  <span class="highlight-label">Safe Preview Checkout</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Decorative CSS Storefront Illustration -->
+            <div class="hero-visual" aria-hidden="true">
+              <div class="hero-glow"></div>
+              <div class="showcase-board">
+                <div class="showcase-header">
+                  <div class="showcase-dots">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <span class="showcase-badge">ShopEase Collection</span>
+                </div>
+
+                <div class="showcase-cards">
+                  <div class="mini-card mini-card-featured">
+                    <div class="mini-icon">🎧</div>
+                    <div class="mini-info">
+                      <span class="mini-tag">Electronics</span>
+                      <span class="mini-title">Wireless Headphones</span>
+                      <span class="mini-price">&#8377;1,499</span>
+                    </div>
+                  </div>
+
+                  <div class="mini-card-row">
+                    <div class="mini-card">
+                      <div class="mini-icon">⌚</div>
+                      <span class="mini-title">Smart Watch</span>
+                      <span class="mini-price">&#8377;2,199</span>
+                    </div>
+                    <div class="mini-card">
+                      <div class="mini-icon">⌨️</div>
+                      <span class="mini-title">Mech Keyboard</span>
+                      <span class="mini-price">&#8377;1,799</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="floating-summary-chip">
+                  <span class="chip-check">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </span>
+                  <span>Instant Subtotal &amp; Order Preview</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Product Collection Section -->
+        <section id="products" class="products-section">
+          <div class="container">
+            <div class="section-header-row">
+              <div class="section-header">
+                <span class="section-eyebrow">Curated Catalog</span>
+                <h2 class="section-title">Explore Our Products</h2>
+                <p class="section-subtitle">
+                  Discover products designed to make your everyday life better.
+                </p>
+              </div>
+
+              <div
+                id="category-filters"
+                class="category-filters"
+                role="group"
+                aria-label="Filter products by category"
+              >
+                <button
+                  type="button"
+                  class="filter-btn is-active"
+                  data-category="All"
+                  aria-pressed="true"
+                >
+                  All
+                </button>
+                <button
+                  type="button"
+                  class="filter-btn"
+                  data-category="Electronics"
+                  aria-pressed="false"
+                >
+                  Electronics
+                </button>
+                <button
+                  type="button"
+                  class="filter-btn"
+                  data-category="Accessories"
+                  aria-pressed="false"
+                >
+                  Accessories
+                </button>
+                <button
+                  type="button"
+                  class="filter-btn"
+                  data-category="Home"
+                  aria-pressed="false"
+                >
+                  Home
+                </button>
+              </div>
+            </div>
+
+            <!-- Products are rendered dynamically via script.js -->
+            <div id="product-grid" class="product-grid" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- Shopping Cart Section -->
+        <section id="cart" class="cart-section">
+          <div class="container">
+            <div class="section-header">
+              <span class="section-eyebrow">Smart Bag</span>
+              <h2 class="section-title">Your Shopping Cart</h2>
+              <p class="section-subtitle">
+                Manage product quantities, check individual subtotals, and
+                preview your order summary.
+              </p>
+            </div>
+
+            <div class="cart-layout">
+              <!-- Cart Items / Empty State rendered dynamically -->
+              <div
+                id="cart-items"
+                class="cart-items-container"
+                aria-live="polite"
+              ></div>
+
+              <!-- Cart Summary Panel -->
+              <aside class="cart-summary-card" aria-labelledby="summary-heading">
+                <h3 id="summary-heading" class="summary-title">Order Summary</h3>
+
+                <dl class="summary-list">
+                  <div class="summary-row">
+                    <dt>Unique Products</dt>
+                    <dd id="summary-unique-count">0</dd>
+                  </div>
+                  <div class="summary-row">
+                    <dt>Total Item Quantity</dt>
+                    <dd id="summary-total-items">0</dd>
+                  </div>
+                  <div class="summary-row">
+                    <dt>Subtotal</dt>
+                    <dd id="summary-subtotal">&#8377;0</dd>
+                  </div>
+                  <div class="summary-row summary-row-total">
+                    <dt>Final Total</dt>
+                    <dd id="summary-final-total">&#8377;0</dd>
+                  </div>
+                </dl>
+
+                <p
+                  id="checkout-empty-alert"
+                  class="checkout-inline-alert"
+                  role="alert"
+                  hidden
+                ></p>
+
+                <button
+                  type="button"
+                  id="proceed-checkout-btn"
+                  class="btn btn-primary btn-full"
+                >
+                  Proceed to Checkout
+                </button>
+
+                <p class="summary-disclaimer">
+                  Educational preview checkout only. No real payment or personal
+                  card details required.
+                </p>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+          <div class="container">
+            <div class="about-grid">
+              <div class="about-intro">
+                <span class="section-eyebrow">About the Project</span>
+                <h2 class="section-title">Built for Smart, Simple Shopping</h2>
+                <p class="section-subtitle">
+                  ShopEase is an educational, JavaScript object-based dynamic
+                  e-commerce application built with semantic HTML5, modern CSS3,
+                  and modular Vanilla JavaScript without external UI frameworks.
+                </p>
+
+                <div class="about-features">
+                  <article class="about-feature-card">
+                    <h3>Object-Driven Catalog</h3>
+                    <p>
+                      Product information and numeric INR prices live inside a
+                      structured array of JavaScript objects and render
+                      dynamically using safe DOM methods.
+                    </p>
+                  </article>
+                  <article class="about-feature-card">
+                    <h3>ID-Based Cart State</h3>
+                    <p>
+                      Items are tracked by unique product IDs, preventing
+                      duplicate entries while recalculating item subtotals,
+                      quantities, and cart totals in real time.
+                    </p>
+                  </article>
+                  <article class="about-feature-card">
+                    <h3>Safe Demo Checkout</h3>
+                    <p>
+                      An accessible modal checkout preview summarizes your order
+                      and confirms a practice order without collecting sensitive
+                      data or payment details.
+                    </p>
+                  </article>
+                </div>
+              </div>
+
+              <aside class="student-card" aria-label="Developer internship details">
+                <div class="student-card-badge">Internship Project</div>
+                <h3 class="student-card-title">ShopEase – Smart Shopping Cart</h3>
+                <p class="student-card-tagline">"Discover. Add. Shop Smarter."</p>
+
+                <dl class="student-meta">
+                  <div class="student-meta-row">
+                    <dt>Student</dt>
+                    <dd>Hariom Dubey</dd>
+                  </div>
+                  <div class="student-meta-row">
+                    <dt>Program</dt>
+                    <dd>BCA (2nd Year)</dd>
+                  </div>
+                  <div class="student-meta-row">
+                    <dt>College</dt>
+                    <dd>Shivalik College of Engineering</dd>
+                  </div>
+                  <div class="student-meta-row">
+                    <dt>Internship</dt>
+                    <dd>Fullstack Web Development</dd>
+                  </div>
+                  <div class="student-meta-row">
+                    <dt>Organization</dt>
+                    <dd>InternCircle</dd>
+                  </div>
+                </dl>
+              </aside>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <div class="footer-brand">
+            <span class="footer-logo">ShopEase</span>
+            <p class="footer-tagline">Discover. Add. Shop Smarter.</p>
+          </div>
+
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#cart">Shopping Cart</a></li>
+            <li><a href="#about">About</a></li>
+          </ul>
+
+          <p class="footer-note">
+            Demo shopping cart project by Hariom Dubey for InternCircle.
+            Fictional products and prices for educational use only.
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Checkout Preview Modal -->
+    <div
+      id="checkout-modal"
+      class="modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      aria-describedby="modal-description"
+      hidden
+    >
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <span class="modal-eyebrow">Preview Only</span>
+            <h3 id="modal-title" class="modal-title">Checkout Preview</h3>
+          </div>
+          <button
+            type="button"
+            id="close-modal-btn"
+            class="modal-close-btn"
+            aria-label="Close checkout preview modal"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Order Summary View -->
+        <div id="modal-order-view" class="modal-body">
+          <p id="modal-description" class="modal-section-label">Order Summary</p>
+
+          <ul id="modal-items-list" class="modal-items-list"></ul>
+
+          <div class="modal-total-row">
+            <span>Total Amount</span>
+            <strong id="modal-total-amount">&#8377;0</strong>
+          </div>
+
+          <div class="modal-demo-notice">
+            This is a preview-only checkout for educational demonstration. No
+            card details or real payments are collected.
+          </div>
+
+          <div class="modal-actions">
+            <button
+              type="button"
+              id="continue-shopping-btn"
+              class="btn btn-secondary"
+            >
+              Continue Shopping
+            </button>
+            <button
+              type="button"
+              id="confirm-order-btn"
+              class="btn btn-primary"
+            >
+              Confirm Demo Order
+            </button>
+          </div>
+        </div>
+
+        <!-- Demo Order Confirmation View -->
+        <div id="modal-confirmation-view" class="modal-confirmation" hidden>
+          <div class="confirmation-icon" aria-hidden="true">
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </div>
+          <h4 class="confirmation-title">
+            Your demo order has been placed successfully!
+          </h4>
+          <p class="confirmation-subtitle">
+            This is a practice project. No real payment has been processed.
+          </p>
+          <div
+            id="confirmation-order-summary"
+            class="confirmation-summary-box"
+          ></div>
+          <button
+            type="button"
+            id="confirmation-done-btn"
+            class="btn btn-primary btn-full"
+          >
+            Continue Shopping
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notification Toast Region -->
+    <div
+      id="toast-container"
+      class="toast-container"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
